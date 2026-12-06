@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToloSync – Know your LPG stock before it runs out</title>
+<meta name="description" content="ToloSync weighs each LPG cylinder, sends the reading over LoRa, and tells you when to reorder.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:linear-gradient(160deg,#5A060D,#9A0A18);--ink:#10222E;--mu:#5B6B76;--bg:#F3F6F8;--ln:#D5DDE2;--fl:#C8102E;--sky:#FFC4CA;--am:#F2A33A;--ok:#1E8E5A;--pn:#fff;--soft:#EDF1F3;--al1:#FBF4E8;--al2:#FBEAE8;--cr:#C8372D}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.hero{background:var(--navy);color:#fff;padding-bottom:70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.01em}.lg{color:#fff;--lgbg:#7A0A12}
+.top a.sm{color:var(--sky);text-decoration:none;font-weight:500}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:34px}
+h1{font-size:clamp(36px,5.6vw,62px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
+.hero p{font-size:19px;color:#FFD3D7;max-width:30em;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none}
+.b1{background:#fff;color:#8B0A14}.b2{border:1.5px solid #D9747D;color:#fff}
+.b1:hover{background:#FFE3E6}.b2:hover{border-color:var(--sky)}
+.cyl{width:100%;max-width:300px;margin:0 auto;display:block}
+.cap{text-align:center;color:#F0A9B0;font-size:14px;margin-top:6px}
+.lvl{transform-box:fill-box;transform-origin:bottom;animation:drain 12s ease-in-out infinite alternate}
+@keyframes drain{from{transform:scaleY(.86)}to{transform:scaleY(.22)}}
+@media(prefers-reduced-motion:reduce){.lvl{animation:none;transform:scaleY(.5)}html{scroll-behavior:auto}}
+section{padding:72px 0}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;line-height:1.12;margin:0 0 14px}
+.lead{color:var(--mu);max-width:36em;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.st{padding:20px 24px 4px 0}.st b{font-size:20px;display:block;margin-bottom:6px}.st span{color:var(--mu)}
+.st+.st{padding-left:24px;border-left:1px solid var(--ln)}
+.fe{columns:2;column-gap:56px}
+.fe div{break-inside:avoid;padding:16px 0;border-bottom:1px solid var(--ln)}
+.fe b{display:block}.fe span{color:var(--mu)}
+.pv{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:end}
+.tanks{display:flex;gap:16px}.tk{width:46px;height:92px;border:2px solid var(--ink);border-radius:14px 14px 7px 7px;position:relative;overflow:hidden;background:var(--soft)}
+.tk i{position:absolute;left:0;right:0;bottom:0}
+.al{display:grid;gap:8px;font-size:15px}.al div{border-left:4px solid var(--am);padding:2px 12px;background:var(--al1)}
+.al .c{border-color:var(--cr);background:var(--al2)}
+.cta{background:var(--navy);color:#fff;text-align:center;padding:70px 0}
+.cta h2{margin-bottom:22px}
+footer{padding:22px 0;color:var(--mu);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:780px){.hg{grid-template-columns:1fr}.cyl{max-width:200px}.steps{grid-template-columns:1fr}.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--ln)}.fe{columns:1}.pv{grid-template-columns:1fr}section{padding:52px 0}}
+.tg{margin-left:10px;border:1px solid #D9747D;background:none;color:#fff;border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px;vertical-align:middle}.tg:hover{background:rgba(255,255,255,.12)}:root[data-theme="dark"]{color-scheme:dark;--bg:#140A0C;--pn:#1E1215;--soft:#2A1B1E;--ink:#F3E9EA;--mu:#B5A3A5;--ln:#3A2528;--al1:#3A2C14;--al2:#3A1A1C;--fl:#FF7A88}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Crect width='100' height='110' rx='18' fill='%23A50E22'/%3E%3Cpath d='M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z' fill='white'/%3E%3Cpath d='M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z' fill='%23A50E22'/%3E%3C/svg%3E"><script>(function(){var t;try{t=localStorage.getItem("tolo-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script></head><body>
+<div class="hero"><div class="w">
+<div class="top"><span class="logo"><svg class="lg" viewBox="0 0 100 110" width="30" height="33" aria-hidden="true"><path d="M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z" fill="currentColor"/><path d="M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z" fill="var(--lgbg)"/></svg>ToloSync</span><span><a class="sm" href="guide.html">User guide</a> &nbsp; <a class="sm" href="app.html">Open dashboard</a> <button class="tg" id="tg" type="button"></button></span></div>
+<div class="hg"><div>
+<h1>Know your LPG stock before it runs out.</h1>
+<p>ToloSync weighs every cylinder, sends the reading over LoRa, and tells you when to reorder. No more finding out mid-service that the gas is gone.</p>
+<div class="btns"><a class="b b1" href="app.html">Open the dashboard</a><a class="b b2" href="#how">See how it works</a></div>
+</div>
+<div><svg class="cyl" viewBox="0 0 200 300" role="img" aria-label="LPG cylinder whose gas level slowly drops">
+<defs><clipPath id="cp"><rect x="40" y="70" width="120" height="200" rx="30"/></clipPath></defs>
+<rect x="84" y="22" width="32" height="30" rx="6" fill="#B3414B"/><rect x="70" y="46" width="60" height="26" rx="8" fill="#B3414B"/>
+<rect x="40" y="70" width="120" height="200" rx="30" fill="#7E0F18" stroke="#FFB3BB" stroke-width="3"/>
+<g clip-path="url(#cp)"><rect class="lvl" x="40" y="70" width="120" height="200" fill="#FF5A6A"/></g>
+<rect x="30" y="274" width="140" height="16" rx="6" fill="#F2A33A"/></svg>
+<div class="cap">The base weighs the cylinder as the gas is used.</div></div></div></div></div>
+
+<section id="how"><div class="w"><h2>From the burner to your phone in three steps</h2>
+<p class="lead">Each cylinder stands on a ToloSync base. Nothing changes in how your kitchen works. <a href="guide.html" style="color:var(--fl);font-weight:700">See exactly how the numbers are calculated</a>.</p>
+<div class="steps">
+<div class="st"><b>1. Weigh</b><span>A load cell in the base measures the cylinder. ToloSync subtracts the empty (tare) weight to get the LPG left.</span></div>
+<div class="st"><b>2. Send</b><span>The base sends the reading over LoRa to the gateway. LoRa reaches far and uses very little battery.</span></div>
+<div class="st"><b>3. Act</b><span>The dashboard shows each level, forecasts the run-out date and warns you in time to reorder.</span></div>
+</div></div></section>
+
+<section style="background:var(--pn)"><div class="w"><h2>Everything you need to manage gas stock</h2>
+<p class="lead">Predictions come from the consumption your cylinders actually record, not from guesses.</p>
+<div class="fe">
+<div><b>Live level for every cylinder</b><span>kg left, percentage, last update and whether the device is online.</span></div>
+<div><b>Run-out forecast</b><span>Days left per cylinder, the date stock may finish, and when to reorder.</span></div>
+<div><b>Alerts that matter</b><span>Low, critical, reorder, unusual use, device offline and low battery.</span></div>
+<div><b>Consumption history</b><span>Daily, weekly and monthly use, with charts to compare days.</span></div>
+<div><b>Cylinder management</b><span>Register cylinders, set tare and capacity, record replacements.</span></div>
+<div><b>Reports and settings</b><span>Usage and stock reports, plus your own limits, reserve and lead time.</span></div>
+</div></div></section>
+
+<section><div class="w"><h2>See every cylinder at a glance</h2>
+<p class="lead">Fill colour shows status. Warnings tell you what to do and which cylinder it concerns.</p>
+<div class="pv"><div class="tanks" aria-hidden="true">
+<div class="tk"><i style="height:62%;background:#1E8E5A"></i></div><div class="tk"><i style="height:44%;background:#1E8E5A"></i></div>
+<div class="tk"><i style="height:21%;background:#B97600"></i></div><div class="tk"><i style="height:8%;background:#C8372D"></i></div></div>
+<div class="al"><div class="c">Critical: one cylinder is nearly empty. Reorder now.</div><div>Low battery on one base. Replace it this week.</div></div></div>
+<p style="color:var(--mu);font-size:14px;margin:10px 0 0">Illustration only. The dashboard includes a demo mode you can try without any hardware.</p></div></section>
+
+<div class="cta"><div class="w"><h2>Try the dashboard</h2><a class="b b1" href="app.html">Open the dashboard</a></div></div>
+<footer><div class="w"><span>ToloSync · LPG monitoring over LoRa</span><span><a href="guide.html">User guide</a> · <a href="app.html">Dashboard</a></span></div></footer>
+<script>(function(){var b=document.getElementById("tg"),r=document.documentElement;function s(t){r.setAttribute("data-theme",t);b.textContent=t=="dark"?"\u2600":"\u263E";b.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");b.title=b.getAttribute("aria-label")}s(r.getAttribute("data-theme")||"light");b.onclick=function(){var t=r.getAttribute("data-theme")=="dark"?"light":"dark";s(t);try{localStorage.setItem("tolo-theme",t)}catch(e){}}})()</script></body></html>

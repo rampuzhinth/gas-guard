@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToloSync User Guide – How weight, level and days are calculated</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#A50E22;--ink:#10222E;--mu:#5B6B76;--bg:#F6F4F4;--ln:#E0D6D7;--tint:#FBE6E8;--am:#B97600;--pn:#fff;--th:#FAF3F3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.w{max-width:820px;margin:0 auto;padding:0 22px}
+.hd{background:linear-gradient(160deg,#5A060D,#9A0A18);color:#fff;padding:18px 0 44px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.lg{color:#fff;--lgbg:#7A0A12}.top a.sm{color:#FFC4CA;text-decoration:none;font-weight:500;margin-left:18px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;line-height:1.08;margin:0 0 12px;font-weight:800}
+.hd p{color:#FFD3D7;margin:0;max-width:34em;font-size:18px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}
+.toc a{background:var(--pn);border:1px solid var(--ln);border-radius:99px;padding:4px 14px;font-size:14px;text-decoration:none;font-weight:500}
+section{padding:34px 0 6px}
+h2{font-size:25px;letter-spacing:-.02em;margin:0 0 6px}
+h2 span{color:var(--red);margin-right:8px}
+.fm{font:600 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pn);border:1px solid var(--ln);border-left:5px solid var(--red);border-radius:8px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.ex{background:var(--tint);border-radius:8px;padding:10px 16px;margin:10px 0;font-size:15.5px}
+.ex b{color:var(--red)}
+table{border-collapse:collapse;width:100%;background:var(--pn);border:1px solid var(--ln);font-size:15px;margin:10px 0}
+th,td{padding:8px 12px;border-bottom:1px solid var(--ln);text-align:left}th{background:var(--th);font-weight:600}
+.cal{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px;margin:14px 0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 12px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+input{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;font:inherit;background:var(--bg)}
+#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+#out div{background:var(--tint);border-radius:10px;padding:10px 12px}#out b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--red)}#out span{font-size:13px;color:var(--mu)}
+ul{padding-left:20px}li{margin:4px 0}
+.cta{margin:40px 0 0;background:linear-gradient(160deg,#5A060D,#9A0A18);color:#fff;text-align:center;padding:40px 22px}
+.cta a{display:inline-block;background:#fff;color:#8B0A14;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tg{margin-left:14px;border:1px solid #D9747D;background:none;color:#fff;border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px;vertical-align:middle}.tg:hover{background:rgba(255,255,255,.12)}:root[data-theme="dark"]{color-scheme:dark;--bg:#140A0C;--pn:#1E1215;--th:#2A1B1E;--ink:#F3E9EA;--mu:#B5A3A5;--ln:#3A2528;--tint:#3A1A22;--red:#FF7A88;--am:#E6A93A}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Crect width='100' height='110' rx='18' fill='%23A50E22'/%3E%3Cpath d='M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z' fill='white'/%3E%3Cpath d='M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z' fill='%23A50E22'/%3E%3C/svg%3E"><script>(function(){var t;try{t=localStorage.getItem("tolo-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script></head><body>
+<div class="hd"><div class="w"><div class="top"><a class="logo" href="index.html"><svg class="lg" viewBox="0 0 100 110" width="30" height="33" aria-hidden="true"><path d="M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z" fill="currentColor"/><path d="M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z" fill="var(--lgbg)"/></svg>ToloSync</a><span><a class="sm" href="index.html">Home</a><a class="sm" href="app.html">Dashboard</a><button class="tg" id="tg" type="button"></button></span></div>
+<h1>How ToloSync works out your gas level and days left</h1>
+<p>Every number on the dashboard comes from one measurement: the weight of the cylinder. This guide shows each step, with examples you can check by hand.</p></div></div>
+<div class="w">
+<div class="toc"><a href="#s1">1 Remaining gas</a><a href="#s2">2 Level %</a><a href="#s3">3 Daily use</a><a href="#s4">4 Days left</a><a href="#s5">5 Reorder date</a><a href="#s6">6 All cylinders</a><a href="#s7">7 Status and alerts</a><a href="#try">Try it</a><a href="#tips">Accuracy tips</a></div>
+
+<section id="s1"><h2><span>1</span>Remaining gas (kg)</h2>
+<p>The base weighs the whole cylinder: steel plus gas. That is the <b>gross weight</b>. The empty weight of the steel is the <b>tare weight</b>, stamped on the cylinder collar. Subtract it to get the gas.</p>
+<div class="fm">Gas left (kg) = Gross weight − Tare weight</div>
+<div class="ex"><b>Example:</b> gross 22.4 kg, tare 15.1 kg → 22.4 − 15.1 = <b>7.3 kg</b> of LPG left.</div></section>
+
+<section id="s2"><h2><span>2</span>Level percentage</h2>
+<div class="fm">Level % = Gas left ÷ Capacity × 100</div>
+<div class="ex"><b>Example:</b> a 14.2 kg cylinder with 7.3 kg left → 7.3 ÷ 14.2 × 100 = <b>51%</b>.</div></section>
+
+<section id="s3"><h2><span>3</span>Daily consumption</h2>
+<p>The base reports its weight through the day. ToloSync keeps one reading per day and compares it with the day before.</p>
+<div class="fm">Daily use (kg) = Yesterday’s gas left − Today’s gas left</div>
+<table><tr><th>Day</th><th>Gas left</th><th>Used that day</th></tr><tr><td>Mon</td><td>7.75 kg</td><td>–</td></tr><tr><td>Tue</td><td>7.30 kg</td><td>0.45 kg</td></tr><tr><td>Wed</td><td>6.80 kg</td><td>0.50 kg</td></tr><tr><td>Thu</td><td>6.40 kg</td><td>0.40 kg</td></tr></table>
+<p><b>Replacements:</b> if the weight jumps up, the cylinder was changed. That day is logged as a replacement and is not counted as use. Weekly and monthly totals add up the daily values.</p>
+<div class="fm">Average daily use = Mean of the last 14 days of use (replacement days left out)</div>
+<p>At least 3 days of readings are needed before a forecast is shown. In the example the average is (0.45 + 0.50 + 0.40) ÷ 3 = <b>0.45 kg/day</b>.</p></section>
+
+<section id="s4"><h2><span>4</span>Days remaining and run-out date</h2>
+<div class="fm">Days left = Gas left ÷ Average daily use<br>Run-out date = Today + Days left</div>
+<div class="ex"><b>Example:</b> 7.3 kg ÷ 0.45 kg/day = <b>16 days</b>. If today is 6 December, the gas runs out around <b>22 December</b>.</div>
+<p>Because the average comes from your own recorded use, the forecast follows your real habits: it shortens in busy weeks and lengthens in quiet ones.</p></section>
+
+<section id="s5"><h2><span>5</span>Reorder date and future need</h2>
+<div class="fm">Reorder by = Run-out date − Reorder lead time<br>Need for next 30 days (kg) = Average daily use × 30</div>
+<div class="ex"><b>Example:</b> run-out 22 December, lead time 3 days → reorder by <b>19 December</b>. Need: 0.45 × 30 = <b>13.5 kg</b>, about one 14.2 kg cylinder.</div>
+<p>You set the lead time in Settings, so it matches how long your supplier really takes.</p></section>
+
+<section id="s6"><h2><span>6</span>Total stock across all cylinders</h2>
+<div class="fm">Total gas = Sum of every cylinder’s gas left<br>Total daily use = Sum of every cylinder’s average use<br>Stock lasts (days) = Total gas ÷ Total daily use</div>
+<div class="ex"><b>Example:</b> cylinder A has 7.3 kg (0.45/day), cylinder B has 3.0 kg (0.30/day). Total 10.3 kg ÷ 0.75 = <b>13.7 days</b>. But B alone runs out in 10 days, so check each cylinder’s own forecast too.</div></section>
+
+<section id="s7"><h2><span>7</span>Status and alerts</h2>
+<ul><li><b>Low</b> when a cylinder’s level is at or below the low limit (default 25%). <b>Critical</b> at or below the critical limit (default 10%). You can change both in Settings.</li>
+<li><b>Overall stock</b> becomes Critical when total gas is at or below your minimum reserve, or the days left are within the reorder lead time. It becomes Low when days left are within twice the lead time.</li>
+<li><b>Reorder reminder</b> appears once today reaches the reorder date.</li>
+<li><b>Unusual consumption</b> is raised when any of the last 3 days used more than 1.6 times the average. Chart bars above 1.5 times the average show in amber.</li>
+<li><b>Device offline</b> when a base stops reporting. <b>Low battery</b> when a base falls below 20%.</li></ul></section>
+
+<section id="try"><h2>Try the calculation</h2><p>Enter your own numbers to see what the dashboard would show.</p>
+<div class="cal"><div class="f">
+<label>Gross weight (kg)<input id="g" type="number" step=".1" value="22.4"></label>
+<label>Tare weight (kg)<input id="t" type="number" step=".1" value="15.1"></label>
+<label>Capacity (kg)<input id="c" type="number" step=".1" value="14.2"></label>
+<label>Avg daily use (kg)<input id="a" type="number" step=".01" value="0.45"></label>
+<label>Lead time (days)<input id="l" type="number" step="1" value="3"></label></div>
+<div id="out" aria-live="polite"></div></div></section>
+
+<section id="tips"><h2>Getting accurate readings</h2>
+<ul><li>Enter each cylinder’s real tare weight (stamped on the collar as TW) and capacity. A wrong tare shifts every number.</li>
+<li>Keep the base on flat, solid floor and keep the cylinder from leaning on walls or pipes.</li>
+<li>Do not move or lift the cylinder while it is reporting. Use Record replacement when you swap one.</li>
+<li>Give it a few days after a replacement. Forecasts get better as more daily use is recorded.</li>
+<li>Remember the predictions are estimates. A party, holiday or new stove changes your use, and the forecast adjusts as new days are recorded.</li></ul></section>
+</div>
+<div class="cta"><p style="margin:0 0 16px;font-size:20px;font-weight:700">See these numbers on your own cylinders</p><a href="app.html">Open the dashboard</a></div>
+<script>
+const $=s=>document.getElementById(s),fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function calc(){const g=+$('g').value,t=+$('t').value,c=+$('c').value,a=+$('a').value,l=+$('l').value,r=Math.max(0,g-t),p=c>0?r/c*100:0;
+let h=`<div><b>${r.toFixed(1)} kg</b><span>Gas left</span></div><div><b>${p.toFixed(0)}%</b><span>Level${p<=10?' (Critical)':p<=25?' (Low)':''}</span></div>`;
+if(a>0){const d=r/a,run=new Date(Date.now()+d*864e5),ro=new Date(run.getTime()-l*864e5);h+=`<div><b>${d.toFixed(0)} days</b><span>Days left</span></div><div><b>${fd(run)}</b><span>Runs out</span></div><div><b>${ro<=new Date()?'Now':fd(ro)}</b><span>Reorder by</span></div><div><b>${(a*30).toFixed(1)} kg</b><span>Next 30 days</span></div>`}
+else h+='<div><b>—</b><span>Enter daily use for a forecast</span></div>';$('out').innerHTML=h}
+document.querySelectorAll('.cal input').forEach(i=>i.oninput=calc);calc();
+</script><script>(function(){var b=document.getElementById("tg"),r=document.documentElement;function s(t){r.setAttribute("data-theme",t);b.textContent=t=="dark"?"\u2600":"\u263E";b.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");b.title=b.getAttribute("aria-label")}s(r.getAttribute("data-theme")||"light");b.onclick=function(){var t=r.getAttribute("data-theme")=="dark"?"light":"dark";s(t);try{localStorage.setItem("tolo-theme",t)}catch(e){}}})()</script></body></html>

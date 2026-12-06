@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ToloSync Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF1F3;--pn:#fff;--ink:#10222E;--mu:#5B6B76;--ln:#D5DDE2;--fl:#A50E22;--ok:#1E8E5A;--wn:#B97600;--cr:#C8372D;--tint:#FBE6E8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A23;--pn:#16262F;--ink:#E8EEF2;--mu:#93A4AF;--ln:#2A3C47;--fl:#FF7A88;--ok:#4CC38A;--wn:#E6A93A;--cr:#FF7A6E;--tint:#3A1A22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A23;--pn:#16262F;--ink:#E8EEF2;--mu:#93A4AF;--ln:#2A3C47;--fl:#FF7A88;--ok:#4CC38A;--wn:#E6A93A;--cr:#FF7A6E;--tint:#3A1A22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Schibsted Grotesk',system-ui,sans-serif}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:var(--pn);border-right:1px solid var(--ln);padding:20px 12px;position:sticky;top:0;align-self:start;height:100vh}
+.logo{font-weight:700;font-size:19px;padding:0 10px 18px;letter-spacing:-.01em}.logo{display:flex;align-items:center;gap:8px}.lg{color:var(--fl);--lgbg:var(--pn)}
+nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--mu);text-decoration:none;font-weight:500}
+nav a.on{background:var(--tint);color:var(--fl)}
+main{padding:22px 28px 60px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}h2{font-size:16px;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--pn)}
+.seg button{border:0;background:none;color:var(--mu);padding:7px 14px;font:inherit;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--fl);color:#fff}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fl);outline-offset:2px}
+.ban{background:var(--tint);color:var(--fl);border-radius:10px;padding:9px 14px;margin-bottom:16px;font-weight:500}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.st b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}.st span{color:var(--mu);font-size:13px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>.card{flex:1 1 320px}
+.cyls{display:flex;gap:18px;flex-wrap:wrap}
+.cy{width:92px;text-align:center;font-size:13px}.cy .tk{margin:0 auto 6px;width:56px;height:104px;border:2px solid var(--ink);border-radius:16px 16px 8px 8px;position:relative;overflow:hidden;background:var(--bg)}
+.cy .tk i{position:absolute;left:0;right:0;bottom:0;display:block;transition:height .6s}
+.cy small{color:var(--mu);display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}th{color:var(--mu);font-weight:500;text-align:left}
+th,td{padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}tr:last-child td{border:0}
+.p{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:500;border:1px solid currentColor}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.cr{color:var(--cr)}.mu{color:var(--mu)}
+.bg-ok{background:var(--ok)}.bg-wn{background:var(--wn)}.bg-cr{background:var(--cr)}
+.al{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.al:last-child{border:0}.al .p{align-self:flex-start}
+.emp{text-align:center;color:var(--mu);padding:34px 10px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
+.btn{background:var(--fl);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:500;cursor:pointer}
+.btn.g{background:none;color:var(--fl);border:1px solid var(--ln);padding:4px 10px}.btn.d{color:var(--cr)}
+svg text{fill:var(--mu);font-size:11px}
+@media(max-width:780px){.app{display:block}nav{position:static;height:auto;display:flex;overflow-x:auto;padding:10px;border:0;border-bottom:1px solid var(--ln)}.logo{padding:6px 10px}nav a{white-space:nowrap}main{padding:16px 14px 50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tg{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:10px;width:38px;height:36px;cursor:pointer;font-size:17px;line-height:1}.tg:hover{border-color:var(--fl)}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Crect width='100' height='110' rx='18' fill='%23A50E22'/%3E%3Cpath d='M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z' fill='white'/%3E%3Cpath d='M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z' fill='%23A50E22'/%3E%3C/svg%3E"><script>(function(){var t;try{t=localStorage.getItem("tolo-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script></head><body>
+<div class="app"><nav id="nav"></nav><main><header><h1 id="ttl"></h1>
+<div class="seg" role="group" aria-label="Data source"><button id="bl">Live</button><button id="bd">Demo data</button></div><button class="tg" id="tg" type="button"></button></header>
+<div id="v"></div></main></div>
+<script>
+const S={low:25,crit:10,reserve:5,lead:3},DAY=864e5,NOW=Date.now(),$=s=>document.querySelector(s);
+let mode='demo',view='overview',sel=null,rep='daily';
+const D={demo:[],live:[]},U=[{n:'You (admin)',r:'Admin'}],GW={demo:{id:'GG-GW-01',seen:NOW-90000},live:null};
+const LOGO='<svg class="lg" viewBox="0 0 100 110" width="30" height="33" aria-hidden="true"><path d="M12 20 50 6l38 14v36c0 22-18 36-38 48C30 92 12 78 12 56Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 24c8 18 22 28 22 44 0 12-10 20-22 22-12-2-22-10-22-22 0-16 14-26 22-44Z" fill="currentColor"/><path d="M50 58c8 8 12 12 8 20-4 6-12 6-16 0-2-6 2-10 8-20Z" fill="var(--lgbg)"/></svg>';const NAV=[['overview','Overview'],['cylinders','Cylinders'],['usage','Consumption'],['forecast','Forecast'],['alerts','Alerts'],['manage','Manage'],['gateway','Gateway'],['reports','Reports'],['settings','Settings']];
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+function mk(id,loc,cap,tare,start,rate,o={}){let rem=start,rd=[],repl=[];for(let i=0;i<30;i++){if(i){let u=rate*(.7+rnd()*.6);if(o.sp==i)u*=2.4;rem-=u;if(rem<.6){rem=cap;repl.push(NOW-(29-i)*DAY)}}rd.push([NOW-(29-i)*DAY,+rem.toFixed(2)])}
+return{id,loc,cap,tare,rd,repl,batt:o.b||88,seen:NOW-(o.ago||4)*60000,on:!o.off}}
+D.demo=[mk('GG-0412','Kitchen A',14.2,15.1,14.2,.3),mk('GG-0413','Kitchen B',14.2,15.1,12,.45,{b:17}),mk('GG-0417','Canteen',19,16.3,13,.55),
+mk('GG-0420','Hostel',14.2,15.1,14.2,.44,{sp:27}),mk('GG-0425','Lab',5,7.6,5,.12),mk('GG-0431','Store',14.2,15.1,9,.25,{off:1,ago:300,b:64})];
+const dk=t=>Math.floor(t/DAY),fd=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),f=(n,d=1)=>n.toFixed(d);
+const ago=t=>{if(!t)return'Never';const m=Math.round((NOW-t)/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const cs=()=>D[mode],rem=c=>c.rd.length?c.rd[c.rd.length-1][1]:null,pct=c=>rem(c)==null?null:rem(c)/c.cap*100;
+const uses=c=>c.rd.slice(1).map((p,i)=>{const d=c.rd[i][1]-p[1];return{t:p[0],u:d>0?d:0,rf:d<0}});
+function avg(c){const u=uses(c).filter(x=>!x.rf).slice(-14);return u.length<3?null:u.reduce((a,x)=>a+x.u,0)/u.length}
+const stat=p=>p==null?['No data','mu']:p<=S.crit?['Critical','cr']:p<=S.low?['Low','wn']:['Normal','ok'];
+const pill=([t,k])=>`<span class="p ${k}">${t}</span>`;
+function fc(c){const a=avg(c),r=rem(c);if(!a||r==null)return null;const d=r/a,run=NOW+d*DAY;return{a,d,run,ro:run-S.lead*DAY}}
+function fleet(){const L=cs(),tot=L.reduce((s,c)=>s+(rem(c)||0),0),cap=L.reduce((s,c)=>s+c.cap,0),a=L.reduce((s,c)=>s+(avg(c)||0),0),d=a?tot/a:null;
+let st=cap?stat(tot/cap*100):['No data','mu'];if(cap&&(tot<=S.reserve||(d!=null&&d<=S.lead)))st=['Critical','cr'];else if(cap&&st[1]=='ok'&&d!=null&&d<=S.lead*2)st=['Low','wn'];return{n:L.length,tot,a,d,st}}
+function daily(n){const L=cs(),o=[];for(let i=n-1;i>=0;i--){const k=dk(NOW-i*DAY);let s=0;L.forEach(c=>uses(c).forEach(x=>{if(dk(x.t)==k)s+=x.u}));o.push({t:NOW-i*DAY,u:s})}return o}
+function alerts(){const o=[];cs().forEach(c=>{const p=pct(c),s=stat(p),F=fc(c);
+if(s[1]=='cr')o.push([3,'cr','Critical',`${c.id} (${c.loc}) has ${f(rem(c))} kg left (${f(p,0)}%).`]);else if(s[1]=='wn')o.push([2,'wn','Low',`${c.id} (${c.loc}) is at ${f(p,0)}%.`]);
+if(F&&F.ro<=NOW)o.push([3,'cr','Reorder',`Order a replacement for ${c.id} now. It runs out around ${fd(F.run)}.`]);
+const u=uses(c).slice(-3),a=avg(c);if(a&&u.some(x=>x.u>a*1.6))o.push([2,'wn','Unusual use',`${c.id} had a day above 1.6× its normal use in the last 3 days.`]);
+if(!c.on)o.push([2,'wn','Offline',`${c.id} last reported ${ago(c.seen)}.`]);if(c.batt!=null&&c.batt<20)o.push([1,'wn','Battery',`${c.id} battery is at ${c.batt}%.`])});return o.sort((a,b)=>b[0]-a[0])}
+function bars(v,l,a){const w=640,h=170,b=w/v.length,m=Math.max(...v,a||0,.1)*1.15;let s=`<svg viewBox="0 0 ${w} ${h+22}" width="100%" role="img" aria-label="Bar chart">`;
+v.forEach((x,i)=>{const bh=x/m*h;s+=`<rect x="${i*b+b*.15}" y="${h-bh}" width="${b*.7}" height="${bh}" rx="3" fill="${a&&x>a*1.5?'var(--wn)':'var(--fl)'}"><title>${l[i]}: ${f(x,2)} kg</title></rect>`;if(v.length<16||i%2==0)s+=`<text x="${i*b+b/2}" y="${h+15}" text-anchor="middle">${l[i]}</text>`});
+if(a)s+=`<line x1="0" x2="${w}" y1="${h-a/m*h}" y2="${h-a/m*h}" stroke="var(--mu)" stroke-dasharray="4 4"/><text x="4" y="${h-a/m*h-4}">average ${f(a,2)} kg</text>`;return s+'</svg>'}
+const emp=(t)=>`<div class="card emp">${t||'No readings yet. Data appears here once your ToloSync devices report through the LoRa gateway.'}</div>`;
+const none=()=>!cs().length;
+const V={
+overview(){if(none())return emp();const F=fleet(),L=cs(),al=alerts().slice(0,4),dd=daily(14);
+return`<div class="grid"><div class="st"><b>${F.n}</b><span>Connected cylinders</span></div><div class="st"><b>${f(F.tot)} kg</b><span>LPG remaining</span></div><div class="st"><b>${f(F.a,2)} kg</b><span>Average daily use</span></div><div class="st"><b>${F.d==null?'—':f(F.d,0)+' days'}</b><span>Stock will last</span></div><div class="st"><b class="${F.st[1]}">${F.st[0]}</b><span>Overall stock status</span></div></div>
+<div class="card"><h2>Cylinder levels</h2><div class="cyls">${L.map(c=>{const p=pct(c)||0,k=stat(pct(c))[1];return`<div class="cy"><div class="tk"><i class="bg-${k}" style="height:${p}%"></i></div><b>${c.id.slice(3)}</b><small>${pct(c)==null?'—':f(p,0)+'%'}</small></div>`}).join('')}</div></div>
+<div class="row"><div class="card"><h2>Daily use, last 14 days</h2>${bars(dd.map(x=>x.u),dd.map(x=>fd(x.t).split(' ')[0]),F.a)}</div>
+<div class="card"><h2>Needs attention</h2>${al.length?al.map(a=>`<div class="al"><span class="p ${a[1]}">${a[2]}</span><span>${a[3]}</span></div>`).join(''):'<div class="emp">Nothing needs attention.</div>'}</div></div>`},
+cylinders(){if(none())return emp();return`<div class="card"><table><tr><th>ID</th><th>Location</th><th>LPG left</th><th>Level</th><th>Capacity / tare</th><th>Status</th><th>Connection</th><th>Updated</th></tr>${cs().map(c=>{const p=pct(c);return`<tr><td><b>${c.id}</b></td><td>${c.loc}</td><td>${rem(c)==null?'—':f(rem(c))+' kg'}</td><td>${p==null?'—':f(p,0)+'%'}</td><td>${c.cap} kg / ${c.tare} kg</td><td>${pill(stat(p))}</td><td>${c.on?'<span class="ok">Online</span>':'<span class="cr">Offline</span>'}</td><td>${ago(c.seen)}</td></tr>`}).join('')}</table></div>`},
+usage(){if(none())return emp();const dd=daily(14),d30=daily(30),w=[0,1,2,3].map(i=>d30.slice(Math.max(0,30-(i+1)*7-2),30-i*7-2).reduce((s,x)=>s+x.u,0)).reverse(),a=dd.reduce((s,x)=>s+x.u,0)/14,sum=x=>x.reduce((s,y)=>s+y.u,0);
+return`<div class="grid"><div class="st"><b>${f(dd[13].u,2)} kg</b><span>Today</span></div><div class="st"><b>${f(sum(dd.slice(7)),1)} kg</b><span>Last 7 days</span></div><div class="st"><b>${f(sum(d30),1)} kg</b><span>Last 30 days</span></div></div>
+<div class="card"><h2>Daily consumption (amber = over 1.5× average)</h2>${bars(dd.map(x=>x.u),dd.map(x=>fd(x.t).split(' ')[0]),a)}</div>
+<div class="card"><h2>Weekly consumption, last 4 weeks</h2>${bars(w,['3 wk ago','2 wk ago','Last wk','This wk'])}</div>`},
+forecast(){if(none())return emp();const F=fleet();return`<div class="card"><p style="margin-top:0">Predictions use each cylinder’s own recorded use over the last 14 days. Fleet need for the next 30 days: <b>${f(F.a*30,0)} kg</b> (about ${Math.ceil(F.a*30/14.2)} standard cylinders).</p><table><tr><th>Cylinder</th><th>Avg/day</th><th>Days left</th><th>Runs out</th><th>Reorder by</th><th>Next 30 days</th><th>Flag</th></tr>${cs().map(c=>{const x=fc(c),hi=uses(c).slice(-3).some(u=>x&&u.u>x.a*1.6);return x?`<tr><td><b>${c.id}</b></td><td>${f(x.a,2)} kg</td><td>${f(x.d,0)}</td><td>${fd(x.run)}</td><td class="${x.ro<=NOW?'cr':''}">${x.ro<=NOW?'Now':fd(x.ro)}</td><td>${f(x.a*30)} kg</td><td>${hi?'<span class="p wn">High use</span>':''}</td></tr>`:`<tr><td><b>${c.id}</b></td><td colspan="6" class="mu">Needs at least 3 days of readings.</td></tr>`}).join('')}</table></div>`},
+alerts(){const a=alerts();return`<div class="card"><h2>Active alerts</h2>${a.length?a.map(x=>`<div class="al"><span class="p ${x[1]}">${x[2]}</span><span>${x[3]}</span></div>`).join(''):'<div class="emp">No active alerts.</div>'}</div>`},
+manage(){const c0=cs().find(c=>c.id==sel);return`<div class="card"><h2>Register a cylinder</h2><div class="f"><label>Cylinder ID<input id="a1" placeholder="GG-0450"></label><label>Location<input id="a2"></label><label>LPG capacity (kg)<input id="a3" type="number" value="14.2" step=".1"></label><label>Tare weight (kg)<input id="a4" type="number" value="15.1" step=".1"></label></div><button class="btn" onclick="add()">Add cylinder</button> <span id="msg" class="cr"></span></div>
+${none()?'':`<div class="card"><table><tr><th>ID</th><th>Location</th><th>Capacity</th><th>Tare</th><th>Last replaced</th><th></th></tr>${cs().map(c=>`<tr><td><b>${c.id}</b></td><td>${c.loc}</td><td>${c.cap} kg</td><td>${c.tare} kg</td><td>${c.repl.length?fd(c.repl[c.repl.length-1]):'—'}</td><td><button class="btn g" onclick="act('h','${c.id}')">History</button> <button class="btn g" onclick="act('r','${c.id}')">Record replacement</button> <button class="btn g d" onclick="act('x','${c.id}')">Remove</button></td></tr>`).join('')}</table></div>`}
+${c0?`<div class="card"><h2>${c0.id} usage history</h2>${c0.repl.length?'Replaced on: '+c0.repl.map(fd).join(', '):'No replacements recorded.'}${bars(uses(c0).slice(-14).map(x=>x.u),uses(c0).slice(-14).map(x=>fd(x.t).split(' ')[0]),avg(c0))}</div>`:''}`},
+gateway(){const g=GW[mode],L=cs();if(!g)return emp('No gateway has connected yet. Power on the LoRa gateway and it will register here.');const on=L.filter(c=>c.on).length;
+return`<div class="grid"><div class="st"><b class="ok">Online</b><span>${g.id}, last heard ${ago(g.seen)}</span></div><div class="st"><b>${on} of ${L.length}</b><span>Devices communicating</span></div></div><div class="card"><table><tr><th>Device</th><th>Link</th><th>Last data</th><th>Battery</th></tr>${L.map(c=>`<tr><td><b>${c.id}</b></td><td>${c.on?'<span class="ok">Online</span>':'<span class="cr">Offline</span>'}</td><td>${ago(c.seen)}</td><td class="${c.batt<20?'wn':''}">${c.batt==null?'—':c.batt+'%'}</td></tr>`).join('')}</table></div>`},
+reports(){if(none())return emp();const n={daily:14,weekly:28,monthly:30}[rep],dd=daily(n);let rows;
+if(rep=='daily')rows=dd.map(x=>[fd(x.t),x.u]);else if(rep=='weekly')rows=[3,2,1,0].map(i=>{const s=dd.slice(i*7,i*7+7);return[fd(s[0].t)+' to '+fd(s[6].t),s.reduce((a,x)=>a+x.u,0)]});else rows=[['Last 30 days',dd.reduce((a,x)=>a+x.u,0)]];
+if(rep=='weekly')rows=[0,1,2,3].map(i=>{const s=dd.slice(i*7,i*7+7);return[fd(s[0].t)+' to '+fd(s[6].t),s.reduce((a,x)=>a+x.u,0)]});
+return`<div class="seg" style="margin-bottom:14px">${['daily','weekly','monthly'].map(r=>`<button class="${r==rep?'on':''}" onclick="rep='${r}';render()">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')}</div>
+<div class="card"><h2>LPG used (${rep})</h2><table><tr><th>Period</th><th>Used (kg)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${f(r[1],2)}</td></tr>`).join('')}</table></div>
+<div class="card"><h2>Stock and cylinder-wise use</h2><table><tr><th>Cylinder</th><th>In stock (kg)</th><th>Used, last 30 days (kg)</th></tr>${cs().map(c=>`<tr><td>${c.id}</td><td>${rem(c)==null?'—':f(rem(c))}</td><td>${f(uses(c).filter(x=>!x.rf).reduce((s,x)=>s+x.u,0))}</td></tr>`).join('')}</table></div>
+<p class="mu">PDF and Excel downloads need the ToloSync server. In this hosted page, use the artifact’s Export → PDF to save a report.</p>`},
+settings(){return`<div class="card"><h2>Stock limits</h2><div class="f"><label>Low-stock limit (% of capacity)<input type="number" value="${S.low}" onchange="S.low=+this.value;render()"></label><label>Critical limit (%)<input type="number" value="${S.crit}" onchange="S.crit=+this.value;render()"></label><label>Minimum reserve (kg)<input type="number" value="${S.reserve}" onchange="S.reserve=+this.value;render()"></label><label>Reorder lead time (days)<input type="number" value="${S.lead}" onchange="S.lead=+this.value;render()"></label></div></div>
+<div class="card"><h2>Users and access</h2><table>${U.map((u,i)=>`<tr><td>${u.n}</td><td><select onchange="U[${i}].r=this.value"><option ${u.r=='Admin'?'selected':''}>Admin</option><option ${u.r=='Viewer'?'selected':''}>Viewer</option></select></td><td>${i?`<button class="btn g d" onclick="U.splice(${i},1);render()">Remove</button>`:''}</td></tr>`).join('')}</table><div class="f" style="margin-top:12px"><label>Email<input id="ue" type="email"></label></div><button class="btn" onclick="const e=$('#ue').value.trim();if(e){U.push({n:e,r:'Viewer'});render()}">Add viewer</button></div>`}};
+function add(){const id=$('#a1').value.trim(),m=$('#msg');if(!id){m.textContent='Enter a cylinder ID.';return}if(cs().some(c=>c.id==id)){m.textContent='That ID is already registered.';return}
+cs().push({id,loc:$('#a2').value||'Unassigned',cap:+$('#a3').value||14.2,tare:+$('#a4').value||15.1,rd:[],repl:[],batt:null,seen:null,on:false});render()}
+function act(k,id){const L=cs(),c=L.find(x=>x.id==id);if(k=='h')sel=sel==id?null:id;if(k=='r'){c.repl.push(Date.now());c.rd.push([Date.now(),c.cap])}
+if(k=='x'&&confirm_(c))L.splice(L.indexOf(c),1);render()}
+const confirm_=c=>{if(c._x){return true}c._x=1;setTimeout(()=>delete c._x,3000);return false};
+window.tolosyncIngest=(id,gross,batt)=>{const c=D.live.find(x=>x.id==id);if(!c)return;const t=Date.now(),v=Math.max(0,gross-c.tare),l=c.rd[c.rd.length-1];
+if(l&&dk(l[0])==dk(t))l[1]=v;else c.rd.push([t,v]);c.seen=t;c.on=true;if(batt!=null)c.batt=batt;GW.live={id:'LoRa gateway',seen:t};render()};
+function render(){$('#nav').innerHTML='<div class="logo">'+LOGO+'ToloSync</div>'+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==view?'on':''}">${n[1]}</a>`).join('')+'<a href="guide.html">User guide</a>';
+$('#ttl').textContent=NAV.find(n=>n[0]==view)[1];$('#bl').className=mode=='live'?'on':'';$('#bd').className=mode=='demo'?'on':'';
+$('#v').innerHTML=(mode=='demo'?'<div class="ban">Demo data. These readings are examples, not from your devices. Switch to Live for real readings.</div>':'')+V[view]()}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'overview';render()}
+$('#bl').onclick=()=>{mode='live';render()};$('#bd').onclick=()=>{mode='demo';render()};
+addEventListener('hashchange',route);route();
+</script><script>(function(){var b=document.getElementById("tg"),r=document.documentElement;function s(t){r.setAttribute("data-theme",t);b.textContent=t=="dark"?"\u2600":"\u263E";b.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");b.title=b.getAttribute("aria-label")}s(r.getAttribute("data-theme")||"light");b.onclick=function(){var t=r.getAttribute("data-theme")=="dark"?"light":"dark";s(t);try{localStorage.setItem("tolo-theme",t)}catch(e){}}})()</script></body></html>
