@@ -40,7 +40,7 @@ ul{padding-left:20px}li{margin:4px 0}
 <h1>How ToloSync works out your gas level and days left</h1>
 <p>Every number on the dashboard comes from one measurement: the weight of the cylinder. This guide shows each step, with examples you can check by hand.</p></div></div>
 <div class="w">
-<div class="toc"><a href="#s1">1 Remaining gas</a><a href="#s2">2 Level %</a><a href="#s3">3 Daily use</a><a href="#s4">4 Days left</a><a href="#s5">5 Reorder date</a><a href="#s6">6 All cylinders</a><a href="#s7">7 Status and alerts</a><a href="#try">Try it</a><a href="#tips">Accuracy tips</a></div>
+<div class="toc"><a href="#s1">1 Remaining gas</a><a href="#s2">2 Level %</a><a href="#s3">3 Daily use</a><a href="#s4">4 Days left</a><a href="#s5">5 Reorder date</a><a href="#s6">6 Status and alerts</a><a href="#try">Try it</a><a href="#tips">Accuracy tips</a></div>
 
 <section id="s1"><h2><span>1</span>Remaining gas (kg)</h2>
 <p>The base weighs the whole cylinder: steel plus gas. That is the <b>gross weight</b>. The empty weight of the steel is the <b>tare weight</b>, stamped on the cylinder collar. Subtract it to get the gas.</p>
@@ -69,11 +69,7 @@ ul{padding-left:20px}li{margin:4px 0}
 <div class="ex"><b>Example:</b> run-out 22 December, lead time 3 days → reorder by <b>19 December</b>. Need: 0.45 × 30 = <b>13.5 kg</b>, about one 14.2 kg cylinder.</div>
 <p>You set the lead time in Settings, so it matches how long your supplier really takes.</p></section>
 
-<section id="s6"><h2><span>6</span>Total stock across all cylinders</h2>
-<div class="fm">Total gas = Sum of every cylinder’s gas left<br>Total daily use = Sum of every cylinder’s average use<br>Stock lasts (days) = Total gas ÷ Total daily use</div>
-<div class="ex"><b>Example:</b> cylinder A has 7.3 kg (0.45/day), cylinder B has 3.0 kg (0.30/day). Total 10.3 kg ÷ 0.75 = <b>13.7 days</b>. But B alone runs out in 10 days, so check each cylinder’s own forecast too.</div></section>
-
-<section id="s7"><h2><span>7</span>Status and alerts</h2>
+<section id="s6"><h2><span>6</span>Status and alerts</h2>
 <ul><li><b>Low</b> when a cylinder’s level is at or below the low limit (default 25%). <b>Critical</b> at or below the critical limit (default 10%). You can change both in Settings.</li>
 <li><b>Overall stock</b> becomes Critical when total gas is at or below your minimum reserve, or the days left are within the reorder lead time. It becomes Low when days left are within twice the lead time.</li>
 <li><b>Reorder reminder</b> appears once today reaches the reorder date.</li>
